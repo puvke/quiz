@@ -1,0 +1,348 @@
+/* style_quiz.css — неоновый игровой стиль с анимациями и темами */
+
+:root {
+  --bg-1: #f0f4ff;
+  --bg-2: #e0e7ff;
+  --text-color: #1a1a2e;
+  --text-secondary: #4a4a6a;
+  --card-bg: #ffffff;
+  --neon-primary: #ff2e9f;
+  --neon-secondary: #00f0ff;
+  --neon-tertiary: #b14eff;
+  --success: #00ff9d;
+  --success-dark: #00cc7e;
+  --option-border: #00b8d4;
+  --option-text: #1a1a2e;
+  --glow: rgba(0, 240, 255, 0.35);
+  --transition-speed: 0.35s;
+}
+
+[data-theme="dark"] {
+  --bg-1: #0d0221;
+  --bg-2: #1a0b3d;
+  --text-color: #f5f5ff;
+  --text-secondary: #b3a8e0;
+  --card-bg: #181030;
+  --neon-primary: #ff2e9f;
+  --neon-secondary: #00f0ff;
+  --neon-tertiary: #b14eff;
+  --success: #00ff9d;
+  --success-dark: #00cc7e;
+  --option-border: #00f0ff;
+  --option-text: #f5f5ff;
+  --glow: rgba(0, 240, 255, 0.55);
+}
+
+* {
+  transition: background-color var(--transition-speed) ease,
+              color var(--transition-speed) ease,
+              border-color var(--transition-speed) ease,
+              box-shadow var(--transition-speed) ease;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-1), var(--bg-2));
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+  color: var(--text-color);
+  margin: 0;
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  position: relative;
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Анимации ===== */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.9); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow: 0 0 6px var(--neon-secondary), 0 0 14px var(--neon-secondary), 0 0 28px var(--neon-tertiary);
+  }
+  50% {
+    text-shadow: 0 0 10px var(--neon-secondary), 0 0 24px var(--neon-tertiary), 0 0 40px var(--neon-primary);
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 6px var(--neon-secondary), 0 0 12px var(--glow); }
+  50% { box-shadow: 0 0 14px var(--neon-tertiary), 0 0 26px var(--glow); }
+}
+
+body > * {
+  animation: fadeSlideIn 0.6s ease both;
+}
+
+body > *:nth-of-type(1) { animation-delay: 0.05s; }
+body > *:nth-of-type(2) { animation-delay: 0.15s; }
+body > *:nth-of-type(3) { animation-delay: 0.25s; }
+body > *:nth-of-type(4) { animation-delay: 0.35s; }
+
+h1 {
+  color: var(--text-color);
+  font-size: 2.6rem;
+  margin: 0 0 10px 0;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: pop 0.6s ease both, neonPulse 2.5s ease-in-out infinite;
+}
+
+h2 {
+  color: var(--text-secondary);
+  font-size: 1.4rem;
+  margin: 0 0 30px 0;
+  text-align: center;
+  font-weight: 500;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 500px;
+}
+
+li {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* ===== Ссылки-кнопки ===== */
+a {
+  display: block;
+  background: var(--card-bg);
+  color: var(--neon-secondary) !important;
+  text-decoration: none;
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid var(--neon-secondary);
+  box-shadow: 0 0 8px var(--glow), inset 0 0 8px transparent;
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+a:hover {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, var(--neon-secondary), var(--neon-tertiary));
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 0 18px var(--neon-secondary), 0 0 35px var(--neon-tertiary);
+}
+
+a:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* ===== Текст ===== */
+p {
+  font-size: 1.3rem;
+  text-align: center;
+  margin: 20px 0;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+p strong, .result-highlight {
+  color: var(--success);
+  font-size: 1.7rem;
+  display: inline-block;
+  font-weight: 800;
+  animation: pop 0.7s ease both, neonPulse 2.5s ease-in-out infinite;
+  text-shadow: 0 0 8px var(--success), 0 0 18px var(--success);
+}
+
+/* ===== Формы ===== */
+form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Варианты ответов как неоновые карточки */
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+  background-color: var(--card-bg);
+  color: var(--option-text);
+  text-decoration: none;
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid var(--option-border);
+  box-shadow: 0 0 6px var(--glow);
+  overflow: hidden;
+}
+
+.option::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--neon-secondary), var(--neon-tertiary));
+  opacity: 0;
+  transition: opacity var(--transition-speed) ease;
+  z-index: 0;
+}
+
+.option span {
+  position: relative;
+  z-index: 1;
+}
+
+.option:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 14px var(--neon-secondary), 0 0 26px var(--glow);
+}
+
+.option:hover::before {
+  opacity: 0.15;
+}
+
+.option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option:has(input[type="radio"]:checked) {
+  border-color: var(--neon-primary);
+  color: #ffffff;
+  animation: pop 0.35s ease both, borderGlow 1.6s ease-in-out infinite;
+}
+
+.option:has(input[type="radio"]:checked)::before {
+  opacity: 1;
+  background: linear-gradient(135deg, var(--neon-primary), var(--neon-tertiary));
+}
+
+/* ===== Кнопки submit ===== */
+input[type="submit"],
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  background: linear-gradient(135deg, var(--success), var(--success-dark));
+  color: #0d0221;
+  text-decoration: none;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--success);
+  margin-top: 10px;
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+input[type="submit"]:hover,
+button[type="submit"]:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 0 20px var(--success), 0 0 40px var(--success);
+}
+
+input[type="submit"]:active,
+button[type="submit"]:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* ===== Select ===== */
+select {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  padding: 16px 24px;
+  margin-bottom: 16px;
+  border: 2px solid var(--option-border);
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--option-text);
+  background-color: var(--card-bg);
+  box-shadow: 0 0 6px var(--glow);
+  box-sizing: border-box;
+  cursor: pointer;
+  appearance: none;
+}
+
+select:focus {
+  outline: none;
+  box-shadow: 0 0 14px var(--neon-secondary);
+}
+
+/* ===== Переключатель темы ===== */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 56px;
+  height: 30px;
+  border-radius: 30px;
+  background-color: var(--card-bg);
+  border: 2px solid var(--option-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  box-shadow: 0 0 8px var(--glow);
+  z-index: 100;
+  animation: none;
+}
+
+.theme-toggle .knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon-secondary), var(--neon-tertiary));
+  transition: transform var(--transition-speed) ease, background var(--transition-speed) ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+[data-theme="dark"] .theme-toggle .knob {
+  transform: translateX(24px);
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+  .theme-toggle { top: 12px; right: 12px; }
+}

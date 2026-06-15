@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{url_for('static', filename='style_quiz.css')}}">
+    <script src="{{url_for('static', filename='theme.js')}}"></script>
+    <title>Викторина</title>
+</head>
+<body>
+<button id="theme-toggle" class="theme-toggle" aria-label="Переключить тему">
+    <span class="knob">☀️</span>
+</button>
+<h1>Викторина</h1>
+<p>Выберите викторину</p>
+<form action = '/' method = 'POST'>
+<select name = 'quiz'>{% for id, name in n %}
+    <option value = "{{id}}">{{name}}</option>
+    {% endfor %}
+</select>
+<input value = 'Отправить' type="submit">
+</form>
+</body>
+</html>
